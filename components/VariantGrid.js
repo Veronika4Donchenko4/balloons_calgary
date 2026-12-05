@@ -1,6 +1,7 @@
 'use client'
 import { useState } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import Placeholder from '@/components/Placeholder'
 import ColourChips from '@/components/ColourChips'
 import VariantPhoto from '@/components/VariantPhoto'
@@ -23,9 +24,9 @@ export default function VariantGrid({ items, chipVariants }) {
           if (!cfg) {
             return (
               <Link key={p.id} href={`/product/${p.id}`} className="lux-product">
-                <Placeholder gradient={productGradient(p)} label={p.name} />
+                {p.image ? <div className="lux-trio-photo"><Image src={p.image} alt={p.name} fill sizes="280px" className="trio-img active" /></div> : <Placeholder gradient={productGradient(p)} label={p.name} />}
                 <h3>{p.name}</h3>
-                <span>${p.price} CAD</span>
+                <span>{p.priceFrom ? 'From ' : ''}${p.price} CAD</span>
               </Link>
             )
           }

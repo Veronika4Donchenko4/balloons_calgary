@@ -4,6 +4,7 @@ import Link from 'next/link'
 import CollectionCard from '@/components/CollectionCard'
 import { boutiqueCollections } from '@/lib/premium'
 import { OCCASION_CARDS } from '@/lib/readySets'
+import { NEW_SET_CARDS } from '@/lib/newSets'
 
 export const metadata = {
   title: 'Collections',
@@ -25,6 +26,13 @@ export default function Collections() {
         <div className="container">
           <div className="boutique-grid">
             {boutiqueCollections.map((c) => <CollectionCard key={c.slug} c={c} />)}
+          </div>
+          <div className="section-title" style={{ marginTop: 96 }}>
+            <h2>New Sets</h2>
+            <p>Cat sets, number sets and ceiling balloons &mdash; made your way</p>
+          </div>
+          <div className="boutique-grid boutique-grid-3">
+            {NEW_SET_CARDS.map((c) => <CollectionCard key={c.slug} c={c} href={c.href} />)}
           </div>
           <div className="section-title" style={{ marginTop: 96 }}>
             <h2>Ready Sets</h2>

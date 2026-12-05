@@ -128,6 +128,9 @@ export default function CartPage() {
                                   </span>
                                 </div>
                               )}
+                              {item.customizations.lines?.map((l, i) => (
+                                <div key={`l-${i}`} className="cart-cust-line">{l}</div>
+                              ))}
                               {item.customizations.balloons?.map((b, i) => (
                                 <div key={i} className="cart-cust-line">
                                   <span className="cart-cust-swatch" style={{ background: colorHex(b.color) }} />
@@ -146,6 +149,7 @@ export default function CartPage() {
                                 <div className="cart-cust-breakdown">
                                   <span>Base: ${item.customizations.basePrice}</span>
                                   {item.customizations.extraBalloonsCost > 0 && <span> + Extras: ${item.customizations.extraBalloonsCost}</span>}
+                                  {item.customizations.bowCost > 0 && <span> + Bow: ${item.customizations.bowCost}</span>}
                                   {item.customizations.textCost > 0 && <span> + Text: ${item.customizations.textCost}</span>}
                                 </div>
                               )}

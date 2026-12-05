@@ -4,22 +4,27 @@ import { useCartStore } from '@/lib/cartStore'
 import { VARIANT_PRODUCTS } from '@/lib/premium'
 import ColourChips from '@/components/ColourChips'
 import VariantPhoto from '@/components/VariantPhoto'
+import BowAddon, { useBow } from '@/components/BowAddon'
+import { BOW_ADDON } from '@/lib/newSets'
 
 const slugify = (s) => s.replace(/\W+/g, '-').toLowerCase()
 
 // Photo-per-colour product (Signature Trio, Number Balloons). Everything
 // product-specific comes from VARIANT_PRODUCTS[slug].
 export default function VariantProduct({ slug }) {
-  const { product, variants, blurb, addon, numberField } = VARIANT_PRODUCTS[slug]
+  const { product, variants, blurb, addon, numberField, bow: bowOffered } = VARIANT_PRODUCTS[slug]
   const addItem = useCartStore((s) => s.addItem)
   const [selected, setSelected] = useState(0)
   const [addonOn, setAddonOn] = useState(false)
+  const [bow, setBow] = useBow()
   const [digits, setDigits] = useState(numberField?.initial ?? '')
   const [toast, setToast] = useState(false)
   const [hint, setHint] = useState(false)
   const way = variants[selected]
   const digitsOk = !numberField || digits.length === numberField.digits
-  const total = product.price + (addonOn ? addon.price : 0)
+  const bowCost = bowOffered && bow.on ? BOW_ADDON.price : 0
+  const bowName = BOW_ADDON.colours[bow.colour].name
+  const total = product.price + (addon && addonOn ? addon.price : 0) + bowCost
 
   // Preselect the colour chosen on the collection page (?c=index)
   useEffect(() => {
@@ -38,7 +43,7 @@ export default function VariantProduct({ slug }) {
       balloons = [a, a, a, b, b].map((color) => ({ size: '10"', color }))
     }
     addItem({
-      id: `${product.id}-${slugify(way.name)}${numberField ? `-${digits}` : ''}${addonOn ? '-animal' : ''}`,
+      id: `${product.id}-${slugify(way.name)}${numberField ? `-${digits}` : ''}${addonOn ? '-animal' : ''}${bowCost ? `-bow-${slugify(bowName)}` : ''}`,
       name,
       price: total,
       image: way.image,
@@ -49,6 +54,8 @@ export default function VariantProduct({ slug }) {
         balloons,
         extraBalloons: addonOn ? [{ type: 'animal', color: 'Choose with us' }] : [],
         extraBalloonsCost: addonOn ? addon.price : 0,
+        bowCost,
+        ...(bowCost && { lines: [`Bow: ${bowName}`] }),
       },
     })
     setToast(true)
@@ -83,6 +90,8 @@ export default function VariantProduct({ slug }) {
             </small>
           </div>
         )}
+
+        {bowOffered && <BowAddon value={bow} onChange={setBow} />}
 
         {addon && (
           <label className="trio-addon">

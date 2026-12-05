@@ -4,6 +4,7 @@ import Footer from '@/components/Footer'
 import CollectionCard from '@/components/CollectionCard'
 import { boutiqueCollections } from '@/lib/premium'
 import { OCCASION_CARDS } from '@/lib/readySets'
+import { NEW_SET_CARDS } from '@/lib/newSets'
 import { SITE_NAME } from '@/lib/site'
 
 export const metadata = {
@@ -41,6 +42,18 @@ export default function Home() {
           </div>
           <div className="boutique-grid">
             {boutiqueCollections.map((c) => <CollectionCard key={c.slug} c={c} />)}
+          </div>
+        </div>
+      </section>
+
+      <section className="section lux-section" style={{ paddingTop: 0 }}>
+        <div className="container">
+          <div className="section-title">
+            <h2>New Sets</h2>
+            <p>Cat sets, number sets and ceiling balloons &mdash; made your way</p>
+          </div>
+          <div className="boutique-grid boutique-grid-3">
+            {NEW_SET_CARDS.map((c) => <CollectionCard key={c.slug} c={c} href={c.href} />)}
           </div>
         </div>
       </section>

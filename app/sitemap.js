@@ -16,6 +16,9 @@ export default function sitemap() {
     { url: abs('/product/personalized-bubble'), changeFrequency: 'monthly', priority: 0.8 },
     { url: abs('/product/single-number'), changeFrequency: 'monthly', priority: 0.8 },
     { url: abs('/product/double-number'), changeFrequency: 'monthly', priority: 0.8 },
+    { url: abs('/product/cat-set'), changeFrequency: 'monthly', priority: 0.8 },
+    { url: abs('/product/number-set'), changeFrequency: 'monthly', priority: 0.8 },
+    { url: abs('/product/ceiling-balloons'), changeFrequency: 'monthly', priority: 0.8 },
     { url: abs('/catalog'), changeFrequency: 'weekly', priority: 0.7 },
     { url: abs('/contact'), changeFrequency: 'monthly', priority: 0.6 },
   ]
