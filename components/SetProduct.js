@@ -52,7 +52,7 @@ export default function SetProduct({ id }) {
   return (
     <div className="trio-layout">
       <div className="trio-media">
-        <MediaGallery images={cfg.images} name={cfg.name} />
+        <MediaGallery images={cfg.images} name={cfg.name} focus={cfg.schemes?.[scheme]?.image ? cfg.images.indexOf(cfg.schemes[scheme].image) : undefined} />
         {cfg.photoNote && <p className="trio-number-hint" style={{ marginTop: 12 }}>{cfg.photoNote}</p>}
       </div>
       <div className="trio-info">
