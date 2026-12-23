@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400;500;600;700&family=Varela+Round&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400;500;600;700&family=Varela+Round&display=swap');
 
 /* accentE() wraps every capital "E" in this span so it renders in the
    Varela Round face (the client dislikes the main font's capital E). Varela
@@ -142,7 +142,7 @@ img {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 72px;
+  height: 88px;
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 20px;
@@ -159,7 +159,7 @@ img {
 }
 
 .header-logo img {
-  max-height: 60px;
+  max-height: 80px;
   width: auto;
   display: block;
 }
@@ -2050,7 +2050,7 @@ img {
 /* Hero: photo fades in from the right, cream field on the left */
 .lux-hero {
   position: relative;
-  min-height: 92vh;
+  min-height: 78vh;
   display: flex;
   align-items: center;
   padding: 140px 0 100px;
@@ -2080,6 +2080,9 @@ img {
   color: var(--gray-500);
   margin-bottom: 40px;
   max-width: 440px;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-size: 1.4rem;
 }
 @media (max-width: 768px) {
   .lux-hero { min-height: 0; padding: 110px 0 64px; align-items: flex-end; }
