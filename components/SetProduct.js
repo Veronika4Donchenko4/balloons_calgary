@@ -16,6 +16,7 @@ export default function SetProduct({ id }) {
   const addItem = useCartStore((s) => s.addItem)
   const [scheme, setScheme] = useState(0)
   const [digits, setDigits] = useState(cfg.numberField?.initial ?? '')
+  const [text, setText] = useState('')
   const [qty, setQty] = useState(cfg.tiers?.[0].qty)
   const [bow, setBow] = useBow()
   const [toast, setToast] = useState(false)
@@ -23,7 +24,8 @@ export default function SetProduct({ id }) {
   const base = cfg.tiers ? cfg.tiers.find((t) => t.qty === qty).price : cfg.price
   const bowCost = cfg.bow && bow.on ? BOW_ADDON.price : 0
   const total = base + bowCost
-  const digitsOk = !cfg.numberField || (digits.length >= 1 && digits.length <= cfg.numberField.maxDigits)
+  const digitsOk = (!cfg.numberField || (digits.length >= 1 && digits.length <= cfg.numberField.maxDigits)) &&
+    (!cfg.textField || text.trim().length > 0)
   const schemeName = cfg.schemes?.[scheme]?.name
   const bowName = BOW_ADDON.colours[bow.colour].name
 
@@ -31,14 +33,16 @@ export default function SetProduct({ id }) {
     let name = cfg.name
     const lines = []
     if (cfg.numberField) name += ` — ${digits}`
+    if (cfg.textField) name += ` — “${text.trim()}”`
     if (schemeName) name += `, ${schemeName}`
     if (cfg.tiers) name += ` — ${qty} balloons`
     if (cfg.numberField) lines.push(`Number: ${digits}`)
-    if (schemeName) lines.push(`Colour scheme: ${schemeName}`)
+    if (cfg.textField) lines.push(`Text: ${text.trim()}`)
+    if (schemeName) lines.push(`${cfg.colourLabel || 'Colour scheme'}: ${schemeName}`)
     if (cfg.tiers) lines.push(`Quantity: ${qty} balloons`)
     if (bowCost) lines.push(`Bow: ${bowName}`)
     addItem({
-      id: [cfg.id, cfg.numberField && digits, schemeName && slug(schemeName), cfg.tiers && qty, bowCost && `bow-${slug(bowName)}`].filter(Boolean).join('-'),
+      id: [cfg.id, cfg.numberField && digits, cfg.textField && slug(text.trim()), schemeName && slug(schemeName), cfg.tiers && qty, bowCost && `bow-${slug(bowName)}`].filter(Boolean).join('-'),
       name,
       price: total,
       image: cfg.image,
@@ -78,9 +82,24 @@ export default function SetProduct({ id }) {
           </div>
         )}
 
+        {cfg.textField && (
+          <div className="form-group trio-number">
+            <label htmlFor="set-text">{cfg.textField.label}</label>
+            <input
+              id="set-text"
+              type="text"
+              maxLength={cfg.textField.maxLength}
+              value={text}
+              onChange={(e) => setText(e.target.value)}
+              placeholder={cfg.textField.placeholder}
+            />
+            <small className="trio-number-hint">Up to {cfg.textField.maxLength} characters</small>
+          </div>
+        )}
+
         {cfg.schemes && (
           <>
-            <div className="trio-label">Colour scheme: <strong>{schemeName}</strong></div>
+            <div className="trio-label">{cfg.colourLabel || 'Colour scheme'}: <strong>{schemeName}</strong></div>
             <ColourChips options={cfg.schemes} selected={scheme} onSelect={setScheme} label="Colour scheme" />
           </>
         )}

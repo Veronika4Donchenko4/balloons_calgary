@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600;700&family=Varela+Round&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400;500;600;700&family=Varela+Round&display=swap');
 
 /* accentE() wraps every capital "E" in this span so it renders in the
    Varela Round face (the client dislikes the main font's capital E). Varela
@@ -2060,7 +2060,7 @@ img {
 .lux-hero-photo {
   position: absolute;
   inset: 0 0 0 38%;
-  background: url('/assets/catalog/pink-cream-ceiling-set.jpg') center / cover no-repeat;
+  background: url('/assets/images/hero-main.jpg') center / cover no-repeat;
 }
 .lux-hero-photo::after {
   content: '';
@@ -2327,3 +2327,6 @@ video.trio-img { width: 100%; height: 100%; }
 .qty-stepper button:disabled { opacity: 0.35; cursor: default; }
 .qty-stepper span { min-width: 2ch; text-align: center; font-size: 1.2rem; }
 .qty-stepper small { color: var(--gray-500); }
+
+/* Playfair Display for hero and collection page headings */
+.lux-hero h1, .page-header h1 { font-family: 'Playfair Display', Georgia, serif; font-weight: 600; }

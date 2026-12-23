@@ -19,6 +19,7 @@ export default function sitemap() {
     { url: abs('/product/cat-set'), changeFrequency: 'monthly', priority: 0.8 },
     { url: abs('/product/number-set'), changeFrequency: 'monthly', priority: 0.8 },
     { url: abs('/product/ceiling-balloons'), changeFrequency: 'monthly', priority: 0.8 },
+    { url: abs('/product/custom-text'), changeFrequency: 'monthly', priority: 0.8 },
     { url: abs('/catalog'), changeFrequency: 'weekly', priority: 0.7 },
     { url: abs('/contact'), changeFrequency: 'monthly', priority: 0.6 },
   ]
