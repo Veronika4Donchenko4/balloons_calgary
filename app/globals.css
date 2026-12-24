@@ -2050,10 +2050,12 @@ img {
 /* Hero: photo fades in from the right, cream field on the left */
 .lux-hero {
   position: relative;
-  min-height: 78vh;
+  min-height: 0;
+  height: 60vh;
+  max-height: 60vh;
   display: flex;
   align-items: center;
-  padding: 140px 0 100px;
+  padding: 96px 0 24px;
   background: var(--bg);
   overflow: hidden;
 }
@@ -2061,16 +2063,17 @@ img {
   position: absolute;
   inset: 0 0 0 38%;
   background: url('/assets/images/hero-main.jpg') center / cover no-repeat;
+  overflow: hidden;
 }
 .lux-hero-photo::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, var(--bg) 0%, rgba(250,250,248,0) 45%);
+  background: linear-gradient(90deg, var(--bg) 0%, rgba(250,250,248,0.6) 20%, rgba(250,250,248,0) 55%);
 }
 .lux-hero-content { position: relative; z-index: 1; max-width: 560px; }
 .lux-hero h1 {
-  font-size: clamp(2.6rem, 6vw, 4.6rem);
+  font-size: clamp(2.2rem, 4.5vw, 3.8rem);
   line-height: 1.08;
   margin-bottom: 24px;
   color: var(--charcoal);
@@ -2078,17 +2081,17 @@ img {
 .lux-hero p {
   font-size: 1.15rem;
   color: var(--gray-500);
-  margin-bottom: 40px;
+  margin-bottom: 28px;
   max-width: 440px;
   font-family: 'Cormorant Garamond', Georgia, serif;
   font-style: italic;
   font-size: 1.4rem;
 }
 @media (max-width: 768px) {
-  .lux-hero { min-height: 0; padding: 110px 0 64px; align-items: flex-end; }
+  .lux-hero { height: 60vh; max-height: 60vh; padding: 88px 0 24px; align-items: flex-end; }
   .lux-hero-photo { inset: 0; opacity: 0.55; }
   .lux-hero-photo::after { background: linear-gradient(0deg, var(--bg) 25%, rgba(250,250,248,0) 100%); }
-  .lux-hero-content { padding-top: 220px; }
+  .lux-hero-content { padding-top: 0; }
 }
 
 .lux-section { background: var(--bg); padding: 100px 0; }
