@@ -2083,7 +2083,7 @@ img {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(to right, white 0%, white 30%, transparent 60%);
+  background: linear-gradient(to right, white 0%, white 10%, transparent 30%);
 }
 .lux-hero-content { position: relative; z-index: 1; max-width: 560px; }
 .lux-hero h1 {
