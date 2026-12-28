@@ -1,5 +1,14 @@
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter:wght@300;400;500;600;700&family=Varela+Round&display=swap');
 
+@font-face {
+  font-family: 'Lucentra';
+  src: url('/assets/fonts/LucentraDemo-Regular.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+
 /* accentE() wraps every capital "E" in this span so it renders in the
    Varela Round face (the client dislikes the main font's capital E). Varela
    Round is a rounded sans that matches Tsukimi Rounded's weight and width, so
@@ -65,7 +74,7 @@ html {
 }
 
 body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Lucentra', 'Inter', sans-serif;
   color: var(--gray-800);
   background: var(--bg);
   line-height: 1.6;
@@ -77,7 +86,7 @@ body {
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: 'Lucentra', 'Inter', sans-serif;
   font-weight: 500;
   line-height: 1.2;
 }
@@ -149,7 +158,7 @@ img {
 }
 
 .header-logo a {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Lucentra', 'Inter', sans-serif;
   font-size: 1.5rem;
   font-weight: 700;
   color: var(--pink-dark);
@@ -171,6 +180,8 @@ img {
 }
 
 .header-nav a {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
   font-size: 0.95rem;
   font-weight: 500;
   color: #fff;
@@ -254,7 +265,7 @@ img {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Lucentra', 'Inter', sans-serif;
 }
 
 .mobile-menu-btn {
@@ -315,6 +326,7 @@ img {
 }
 
 .mobile-menu-nav a {
+  text-transform: uppercase;
   display: block;
   padding: 14px 0;
   font-size: 1.1rem;
@@ -428,7 +440,7 @@ img {
   border-radius: var(--radius-full);
   font-size: 0.95rem;
   font-weight: 600;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Lucentra', 'Inter', sans-serif;
   cursor: pointer;
   transition: var(--transition);
   border: none;
@@ -549,7 +561,7 @@ img {
   font-size: 1.2rem;
   margin-bottom: 6px;
   color: var(--gray-800);
-  font-family: 'Inter', sans-serif;
+  font-family: 'Lucentra', 'Inter', sans-serif;
   font-weight: 600;
 }
 
@@ -593,13 +605,13 @@ img {
   align-items: center;
   justify-content: center;
   margin: 0 auto 20px;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Lucentra', 'Inter', sans-serif;
 }
 
 .step-card h3 {
   font-size: 1.15rem;
   margin-bottom: 10px;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Lucentra', 'Inter', sans-serif;
   font-weight: 600;
 }
 
@@ -716,7 +728,7 @@ img {
 .delivery-card h3 {
   font-size: 1.3rem;
   margin-bottom: 12px;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Lucentra', 'Inter', sans-serif;
   font-weight: 600;
 }
 
@@ -756,7 +768,7 @@ img {
 
 .contact-card h3 {
   font-size: 1rem;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Lucentra', 'Inter', sans-serif;
   font-weight: 600;
   margin-bottom: 8px;
 }
@@ -826,7 +838,7 @@ img {
 .footer-links h4 {
   font-size: 1rem;
   margin-bottom: 16px;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Lucentra', 'Inter', sans-serif;
   font-weight: 600;
   color: var(--footer-text);
 }
@@ -875,7 +887,7 @@ img {
 }
 
 .page-header p {
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: 'Lucentra', 'Inter', sans-serif;
   font-style: italic;
   font-size: 1.05rem;
   color: #888;
@@ -939,7 +951,7 @@ img {
 
 .package-card-body h3 {
   font-size: 1.1rem;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Lucentra', 'Inter', sans-serif;
   font-weight: 600;
   margin-bottom: 4px;
 }
@@ -949,7 +961,7 @@ img {
   font-weight: 700;
   color: var(--pink-dark);
   margin-bottom: 8px;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Lucentra', 'Inter', sans-serif;
 }
 
 .package-card-body p {
@@ -1007,7 +1019,7 @@ img {
   font-weight: 700;
   color: var(--pink-dark);
   margin-bottom: 20px;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Lucentra', 'Inter', sans-serif;
 }
 
 .package-detail-info p {
@@ -1029,7 +1041,7 @@ img {
   border-radius: var(--radius);
   font-size: 0.95rem;
   margin-bottom: 20px;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Lucentra', 'Inter', sans-serif;
 }
 
 .contact-success {
@@ -1079,7 +1091,7 @@ img {
   border: 1px solid var(--gray-200);
   border-radius: var(--radius);
   font-size: 0.95rem;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Lucentra', 'Inter', sans-serif;
   transition: var(--transition);
   background: white;
 }
@@ -1129,7 +1141,7 @@ img {
 
 .contact-info-text h4 {
   font-size: 0.95rem;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Lucentra', 'Inter', sans-serif;
   font-weight: 600;
   margin-bottom: 2px;
 }
@@ -1196,7 +1208,7 @@ img {
 
 .cart-item-info h3 {
   font-size: 1rem;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Lucentra', 'Inter', sans-serif;
   font-weight: 600;
   margin-bottom: 2px;
 }
@@ -1278,7 +1290,7 @@ img {
   font-size: 1.5rem;
   font-weight: 700;
   color: var(--pink-dark);
-  font-family: 'Inter', sans-serif;
+  font-family: 'Lucentra', 'Inter', sans-serif;
 }
 
 /* ===== ORDER FORM ===== */
@@ -1356,7 +1368,7 @@ img {
   z-index: 2000;
   animation: slideUp 0.3s ease, fadeOut 0.3s ease 2.7s forwards;
   font-size: 0.95rem;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Lucentra', 'Inter', sans-serif;
 }
 
 @keyframes slideUp {
@@ -1401,7 +1413,7 @@ img {
   font-weight: 700;
   color: var(--pink-dark);
   margin-bottom: 16px;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Lucentra', 'Inter', sans-serif;
 }
 
 .customizer-desc {
@@ -1418,7 +1430,7 @@ img {
   padding-bottom: 8px;
   border-bottom: 2px solid var(--pink-light);
   color: var(--gray-800);
-  font-family: 'Inter', sans-serif;
+  font-family: 'Lucentra', 'Inter', sans-serif;
 }
 
 .customizer-balloons {
@@ -1480,7 +1492,7 @@ img {
   cursor: pointer;
   background: white;
   font-size: 0.85rem;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Lucentra', 'Inter', sans-serif;
   min-width: 130px;
   transition: var(--transition);
 }
@@ -1540,7 +1552,7 @@ img {
   width: 100%;
   text-align: left;
   font-size: 0.85rem;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Lucentra', 'Inter', sans-serif;
   color: var(--gray-700);
 }
 
@@ -1560,7 +1572,7 @@ img {
   border: 1px solid var(--gray-200);
   border-radius: var(--radius);
   font-size: 0.9rem;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Lucentra', 'Inter', sans-serif;
   background: white;
   cursor: pointer;
   min-width: 60px;
@@ -1586,7 +1598,7 @@ img {
   padding: 4px 12px;
   border-radius: var(--radius-full);
   font-size: 0.75rem;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Lucentra', 'Inter', sans-serif;
   cursor: pointer;
   color: var(--gray-500);
   transition: var(--transition);
@@ -1645,7 +1657,7 @@ img {
   border: 1px solid var(--gray-200);
   border-radius: var(--radius);
   font-size: 0.85rem;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Lucentra', 'Inter', sans-serif;
   background: white;
 }
 
@@ -1702,7 +1714,7 @@ img {
   background: white;
   cursor: pointer;
   font-size: 0.82rem;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Lucentra', 'Inter', sans-serif;
   color: var(--gray-600);
   transition: var(--transition);
 }
@@ -1737,7 +1749,7 @@ img {
   border-top: 2px solid var(--gray-200);
   font-size: 1.25rem;
   font-weight: 700;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Lucentra', 'Inter', sans-serif;
 }
 
 .cust-summary-total span:last-child {
@@ -1761,7 +1773,7 @@ img {
   cursor: pointer;
   font-size: 0.8rem;
   color: var(--pink-dark);
-  font-family: 'Inter', sans-serif;
+  font-family: 'Lucentra', 'Inter', sans-serif;
   padding: 0;
   text-decoration: underline;
   transition: var(--transition);
@@ -2052,46 +2064,47 @@ img {
 /* Hero: photo fades in from the right, cream field on the left */
 .lux-hero {
   position: relative;
-  min-height: 78vh;
+  min-height: 92vh;
   display: flex;
   align-items: center;
-  padding: 140px 0 100px;
-  background: var(--bg);
+  /* top padding only clears the fixed header; the photo itself runs flush to the top and right edges */
+  padding: 88px 0 0;
+  margin: 0;
+  background: #fff;
   overflow: hidden;
 }
 .lux-hero-photo {
   position: absolute;
-  inset: 120px 5% 56px 48%;
-  border-radius: 2px;
+  inset: 0 0 0 35%;
   background: url('/assets/images/hero-main.jpg') center / cover no-repeat;
 }
+/* white text area fades smoothly into the photo */
 .lux-hero-photo::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, var(--bg) 0%, rgba(250,250,248,0) 45%);
+  background: linear-gradient(to right, white 0%, white 30%, transparent 60%);
 }
 .lux-hero-content { position: relative; z-index: 1; max-width: 560px; }
 .lux-hero h1 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
   font-size: clamp(2.6rem, 6vw, 4.6rem);
   line-height: 1.08;
   margin-bottom: 24px;
   color: var(--charcoal);
 }
 .lux-hero p {
-  font-size: 1.15rem;
+  font-size: 1.25rem;
   color: var(--gray-500);
   margin-bottom: 40px;
   max-width: 440px;
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-style: italic;
-  font-size: 1.4rem;
 }
 @media (max-width: 768px) {
-  .lux-hero { min-height: 0; padding: 110px 0 64px; align-items: flex-end; }
-  .lux-hero-photo { inset: 0; border-radius: 0; opacity: 0.55; }
-  .lux-hero-photo::after { background: linear-gradient(0deg, var(--bg) 25%, rgba(250,250,248,0) 100%); }
-  .lux-hero-content { padding-top: 220px; }
+  /* photo on top, sharp and unfiltered; text sits below it on white */
+  .lux-hero { min-height: 0; flex-direction: column; align-items: stretch; padding: 88px 0 0; }
+  .lux-hero-photo { position: relative; inset: auto; width: 100%; height: 100vw; max-height: 70vh; opacity: 1; }
+  .lux-hero-photo::after { display: none; }
+  .lux-hero-content { padding: 32px 0 56px; }
 }
 
 .lux-section { background: var(--bg); padding: 100px 0; }
@@ -2211,7 +2224,7 @@ img {
   display: inline-flex; align-items: center; gap: 10px;
   padding: 8px 16px 8px 10px; border-radius: 999px; cursor: pointer;
   border: 1px solid var(--gray-200); background: #fff;
-  font-family: 'Inter', sans-serif; font-size: 0.85rem; color: var(--charcoal);
+  font-family: 'Lucentra', 'Inter', sans-serif; font-size: 0.85rem; color: var(--charcoal);
   transition: var(--transition);
 }
 .chip:hover { border-color: var(--taupe); }
