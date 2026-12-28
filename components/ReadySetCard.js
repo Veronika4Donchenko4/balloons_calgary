@@ -2,7 +2,7 @@
 import { useRef, useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
-import { priceLabel } from '@/lib/readySets'
+import { priceLabel, countLabel } from '@/lib/readySets'
 
 // Listing card. Shows the cover photo (or a video's poster); if the set has a video it
 // plays muted on hover on desktop.
@@ -27,7 +27,7 @@ export default function ReadySetCard({ item }) {
         )}
       </div>
       <h3>{item.name}</h3>
-      <span>{priceLabel(item)}</span>
+      <span>{item.count ? `${countLabel(item)} — ` : ''}{priceLabel(item)}</span>
     </Link>
   )
 }

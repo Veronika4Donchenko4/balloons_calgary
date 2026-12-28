@@ -2,7 +2,7 @@
 import { useState } from 'react'
 import Image from 'next/image'
 import { useCartStore } from '@/lib/cartStore'
-import { numberAddon, priceLabel } from '@/lib/readySets'
+import { numberAddon, priceLabel, countLabel } from '@/lib/readySets'
 import ColourChips from '@/components/ColourChips'
 import MediaGallery from '@/components/MediaGallery'
 
@@ -64,7 +64,7 @@ export default function CollectionProduct({ item }) {
       <div className="trio-info">
         <h1>{item.name}</h1>
         <div className="trio-price">
-          {buyable ? `$${total} CAD` : priceLabel(item)}
+          {item.count ? `${countLabel(item)} — ` : ''}{buyable ? `$${total} CAD` : priceLabel(item)}
           {buyable && numbersOn && <small className="trio-price-note"> ${item.price} + ${addon.price} number{addon.digits > 1 ? 's' : ''}</small>}
         </div>
 
@@ -101,7 +101,6 @@ export default function CollectionProduct({ item }) {
         )}
 
         <p>{item.description}</p>
-        {item.count && <p className="coll-count">{item.count} balloons</p>}
 
         <div className="trio-actions">
           <button type="button" className="btn btn-primary btn-lg" onClick={add} disabled={!buyable || !digitsOk}>
