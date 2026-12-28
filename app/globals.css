@@ -26,8 +26,8 @@
      keep working; they now resolve to the neutral palette. */
   /* Brand colour for header, footer and mobile drawer. The -rgb twin lets us
      build translucent variants without repeating the hex. */
-  --color-brand: #C79582;
-  --color-brand-rgb: 199 149 130;
+  --color-brand: #D4A9A0;
+  --color-brand-rgb: 212 169 160;
   --color-brand-dark: #8A5341; /* brand shade with 4.6:1 contrast on the cream banners (#C79582 itself is only 1.9:1) */
   --footer-text: #fff;
   --charcoal: #2D2D2D;
@@ -180,10 +180,10 @@ img {
 }
 
 .header-nav a {
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   font-size: 0.95rem;
-  font-weight: 500;
   color: #fff;
   transition: var(--transition);
   position: relative;

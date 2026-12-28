@@ -25,7 +25,7 @@ export default function Home() {
         <div className="container">
           <div className="lux-hero-content">
             <h1>Beautifully Crafted Balloon Arrangements</h1>
-            <p>Thoughtfully designed for life&rsquo;s most celebrated moments</p>
+            <p>Made with love. Delivered in Calgary.</p>
             <div className="hero-btns">
               <Link href="/collections" className="btn btn-primary btn-lg">Shop Collections</Link>
               <Link href="/custom-order" className="btn btn-outline btn-lg">Custom Order</Link>
